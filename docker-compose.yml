@@ -1,0 +1,17 @@
+
+services:
+  tika:
+    image: apache/tika:latest-full
+    container_name: tika
+    ports:
+      - "9998:9998"   # Expose Tika's HTTP API locally for debugging
+
+  resume-api:
+    build: .
+    container_name: resume-api
+    environment:
+      TIKA_SERVER_ENDPOINT: "http://tika:9998"  # How the API reaches Tika (Docker network hostname)
+    ports:
+      - "8000:8000"   # FastAPI -> http://localhost:8000
+    depends_on:
+      - tika          # Start Tika before the API (may still need ~10–20s to warm up)

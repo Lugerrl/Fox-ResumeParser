@@ -1,0 +1,18 @@
+fastapi
+uvicorn[standard]
+
+#PyResparser and its stack
+pyresparser==1.0.6
+spacy<3.0.0
+
+# Helpers
+tika
+nltk
+pandas<1.4
+numpy<1.24
+python-multipart
+
+# Force spaCy 2.x-compatible native libs
+blis<0.8           # avoids the newer blis that wants numpy>=2
+thinc<7.5,>=7.4.1  # matches spaCy 2.3's expected thinc range
+srsly<1.1.0        # conservative pin for spaCy 2.x ecosystem
